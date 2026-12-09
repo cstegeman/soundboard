@@ -25,7 +25,7 @@ Serves the production build locally.
 
 ### `npm run analyze`
 
-Builds with sourcemaps and opens a bundle size report.
+Builds and opens a bundle size report (`build/stats.html`).
 
 ### `npm test`
 
