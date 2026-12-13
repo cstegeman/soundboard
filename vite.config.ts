@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     !!process.env.ANALYZE && visualizer({ filename: 'build/stats.html', open: true })
   ],
-  server: { port: 3000 },
+  server: { port: 3000, host: true },
   build: { outDir: 'build' },
   test: {
     environment: 'jsdom',
