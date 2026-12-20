@@ -61,9 +61,26 @@ const tunaEffects = {
 };
 Object.values(tunaEffects).forEach(effect => effect.connect(master));
 
+/**
+ * Phaser input. Tuna's phaser splits channels with a discrete splitter, so a mono clip only reaches
+ * the left output, and it drops the dry signal, leaving plain allpass filtering with nothing to phase against.
+ * Upmix to stereo first and mix the dry signal back in (half each, so the level stays steady).
+ */
+function createPhaserInput() {
+  const input = context.createGain();
+  input.channelCount = 2;
+  input.channelCountMode = 'explicit';
+  input.channelInterpretation = 'speakers';
+  input.gain.value = 0.5;
+  input.connect(tunaEffects.phaser);
+  input.connect(master);
+  return input;
+}
+
 /** Effect inputs by name; a setting with the same key turns the effect on. */
 const inputs: Record<EffectName, AudioNode> = {
   ...tunaEffects,
+  phaser: createPhaserInput(),
   reverb: createReverb()
 };
 export const effectNames = Object.keys(inputs) as EffectName[];
